@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Designs — C1rkt Designs</title>
+    <meta name="description" content="Every 3D printed design from C1rkt Designs, filterable by category.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+</head>
+<body>
+
+    <header id="site-header">
+        <nav class="nav-inner">
+            <a class="brand" href="./">C1rkt Designs</a>
+            <ul class="nav-links">
+                <li><a href="./">Home</a></li>
+                <li><a href="designs" aria-current="page">Designs</a></li>
+                <li><a href="about">About</a></li>
+            </ul>
+            <button id="theme-toggle" type="button" aria-label="Switch to dark theme">◐</button>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h1>My designs</h1>
+            <p class="subtext">Everything I've designed and listed so far for the market. Along with designs coming soon.</p>
+
+            <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter by category">
+                <button class="filter-chip" type="button" data-filter="all" aria-pressed="true">All</button>
+                <button class="filter-chip" type="button" data-filter="photography" aria-pressed="false">Photography</button>
+                <button class="filter-chip" type="button" data-filter="mixed-media" aria-pressed="false">Mixed media</button>
+                <button class="filter-chip" type="button" data-filter="misc" aria-pressed="false">Miscellaneous</button>
+            </div>
+
+            <div class="design-grid" id="design-grid" aria-live="polite">
+                <p class="subtext">Loading designs…</p>
+            </div>
+
+            <style>
+                #design-image-dialog {
+                    max-width: min(98vw, 1600px);
+                    max-height: 98vh;
+                    padding: 0.5rem;
+                    border: 0;
+                    border-radius: 12px;
+                    background: color-mix(in srgb, var(--container) 0%, transparent);
+                }
+                #design-image-dialog::backdrop { background: rgb(0 0 0 / 80%); }
+                #design-image-dialog img {
+                    display: block;
+                    width: min(96vw, 1600px);
+                    max-height: 88vh;
+                    object-fit: contain;
+                }
+                #design-image-dialog button { display: block; margin: 0 0 0.75rem auto; }
+                #design-grid img { cursor: zoom-in; }
+            </style>
+            <dialog id="design-image-dialog" aria-label="Enlarged design image">
+                <button type="button" id="design-image-close">Close</button>
+                <img id="design-image-large" alt="">
+            </dialog>
+        </section>
+    </main>
+    <footer>
+        <p style="max-width: 100%;">© C1RKT Designs</p>
+        <p style="max-width: 100%;">Questions? <a href="about.html">Get in touch</a>.</p>
+    </footer>
+
+    <script src="js/theme.js"></script>
+    <script src="js/designs.js"></script>
+    <script>
+        const designGrid = document.getElementById('design-grid');
+        const imageDialog = document.getElementById('design-image-dialog');
+        const enlargedImage = document.getElementById('design-image-large');
+
+        designGrid.addEventListener('click', (event) => {
+            const image = event.target.closest('img');
+            if (!image || !designGrid.contains(image)) return;
+
+            event.preventDefault();
+            enlargedImage.src = image.currentSrc || image.src;
+            enlargedImage.alt = image.alt;
+            imageDialog.showModal();
+        });
+
+        document.getElementById('design-image-close').addEventListener('click', () => {
+            imageDialog.close();
+        });
+
+        imageDialog.addEventListener('click', (event) => {
+            if (event.target === imageDialog) imageDialog.close();
+        });
+    </script></body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C1rkt Designs — 3D printed tools for artists</title>
+    <meta name="description" content="Small-batch 3D printed tools and gadgets for photographers, painters, and makers.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+</head>
+<body>
+
+    <header id="site-header">
+        <nav class="nav-inner">
+            <a class="brand" href="./">C1rkt Designs</a>
+            <ul class="nav-links">
+                <li><a href="./" aria-current="page">Home</a></li>
+                <li><a href="designs">Designs</a></li>
+                <li><a href="about">About</a></li>
+            </ul>
+            <button id="theme-toggle" type="button" aria-label="Switch to dark theme">◐</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <img id="hero-image"
+                 data-light-src="images/hero-light.jpg"
+                 data-dark-src="images/hero-dark.jpg"
+                 src="images/hero-light.jpg"
+                 alt="C1rkt Designs workshop">
+            <div class="hero-caption">
+                <h1>Made by artists – for artists</h1>
+                <p class="subtext">Custom 3D printed tools and gadgets made for artists and hobyists — from photography gear to mixed media tools to everyday. gadgets.</p>
+            </div>
+        </section>
+
+        <section aria-labelledby="categories-heading">
+            <h2 id="categories-heading">Browse by category</h2>
+            <div class="category-grid">
+                <a class="category-card" href="designs?category=photography">
+                    <h3>Photography</h3>
+                    <p>Tools built around the photography medium.</p>
+                </a>
+                <a class="category-card" href="designs?category=mixed-media">
+                    <h3>Mixed media</h3>
+                    <p>For the more traditional artists involved in drawing, painting, etc...</p>
+                </a>
+                <a class="category-card" href="designs?category=misc">
+                    <h3>Miscellaneous</h3>
+                    <p>Useful items not specific to the artist, but more towards the hobbyist.</p>
+                </a>
+            </div>
+        </section>
+
+        <section>
+            <div class="cta-band">
+                <h2>Looking for something specific?</h2>
+                <p class="subtext">See every design currently available, including what's coming soon.</p>
+                <a class="button primary" href="designs">Browse all designs</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p style="max-width: 100%;">© C1RKT Designs</p>
+    </footer>
+
+    <script src="js/theme.js"></script>
+    <script src="js/hero.js"></script>
+</body>
+</html>

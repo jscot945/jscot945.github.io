@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About — C1rkt Designs</title>
+    <meta name="description" content="About C1rkt Designs, and how to get in touch about questions or orders.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+</head>
+<body>
+
+    <header id="site-header">
+        <nav class="nav-inner">
+            <a class="brand" href="./">C1rkt Designs</a>
+            <ul class="nav-links">
+                <li><a href="./">Home</a></li>
+                <li><a href="designs">Designs</a></li>
+                <li><a href="about" aria-current="page">About</a></li>
+            </ul>
+            <button id="theme-toggle" type="button" aria-label="Switch to dark theme">◐</button>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h1>About C1rkt Designs</h1>
+            <p>
+                C1rkt Designs is a small business created and owned by Josiah Scott, started professionally in 2024. 
+                I originally started my 3D printing experience in 2019 with the well-known (and hard to print with) 
+                Ender 3. I learned how to make and design tools and gadgets for myself and my family to help solve 
+                problems or fix broken things. I then applied this to my art interests and made designs that either 
+                didn’t exist or were difficult to obtain. I have personally used and worn down these designs over 
+                long periods of time, and I thought that others might benefit from them too—so I published some online 
+                for others to print themselves. This experience made me enjoy helping others and providing designs to 
+                support fellow artists. I now continue to gather ideas and art inconveniences from others to see if I 
+                can make something that solves their problems.
+            </p>
+            <p class="links-row">
+                <a href="https://makerworld.com/en/@c1rkt" target="_blank" rel="noopener">See my designs on MakerWorld →</a>
+            </p>
+        </section>
+
+        <section>
+            <h2>Questions?</h2>
+            <div class="contact-card">
+                <p>
+                    Send me an email and I'll get back to you.
+                </p>
+                <a class="button primary" href="mailto:c1rktdesigns@gmail.com" target="_blank">Contact Me</a>
+            </div>
+        </section>
+        <section>
+            <h2>Ideas?</h2>
+            <div class="contact-card">
+                <p>
+                    Have ideas that don't exist yet or would be nice to have? I'd love to hear about them!
+                </p>
+                <button class="button primary" id="form-toggle" type="button" aria-expanded="false" aria-controls="contact-form">Share your ideas</button>
+                <div id="contact-form" hidden>
+                    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeE8SD4ovykoc9N346tQBIiVc6QlORimihcr4VIRJOoA6Zk7w/viewform?embedded=true" width="100%" height="781" frameborder="0">Loading…</iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p style="max-width: 100%;">© C1RKT Designs</p>
+    </footer>
+
+    <script>
+        const formToggle = document.getElementById('form-toggle');
+        const contactForm = document.getElementById('contact-form');
+        formToggle.addEventListener('click', () => {
+            const isExpanded = formToggle.getAttribute('aria-expanded') === 'true';
+            formToggle.setAttribute('aria-expanded', String(!isExpanded));
+            formToggle.textContent = isExpanded ? 'Share your ideas' : 'Close';
+            contactForm.hidden = isExpanded;
+        });
+    </script>
+    <script src="js/theme.js"></script>
+</body>
+</html>
